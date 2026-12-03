@@ -212,6 +212,12 @@
   "scheduled_date": "2026-12-03",
   "scheduled_time": "18:00",
   "created": "2026-12-03-2",
-  "status": "approved",
-  "review_warnings": []
+  "status": "posted",
+  "review_warnings": [],
+  "posted": {
+    "date": "2026-12-03",
+    "media_id": "18149361616607904",
+    "permalink": "https://www.instagram.com/reel/DgeylpNhgD9/",
+    "story_id": "18163417339511295"
+  }
 }
