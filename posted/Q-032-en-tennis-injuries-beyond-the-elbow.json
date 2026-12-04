@@ -215,6 +215,12 @@
   "scheduled_date": "2026-12-04",
   "scheduled_time": "18:00",
   "created": "2026-12-04-2",
-  "status": "approved",
-  "review_warnings": []
+  "status": "posted",
+  "review_warnings": [],
+  "posted": {
+    "date": "2026-12-04",
+    "media_id": "18275199991307030",
+    "permalink": "https://www.instagram.com/reel/DghkbDWAW0t/",
+    "story_id": "17968849089238285"
+  }
 }
