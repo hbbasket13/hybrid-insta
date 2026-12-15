@@ -49,8 +49,29 @@ def load_characters() -> tuple[dict, dict]:
     return chars, ratio
 
 
+CARD_STRINGS = {
+    "en": {"swipe": "Swipe →", "myth": "MYTH", "fact": "WHAT THE RESEARCH SAYS",
+           "disclaimer": "General information only — not a substitute for an individual assessment.",
+           "info": "<span>Sydney CBD</span> · Suite 1102, 99 York St (near QVB)<br><span>Chatswood</span> · Level 1, 38B Albert Ave<br><span>Book</span> · link in bio · 02 9419 5866"},
+    "ko": {"swipe": "넘겨보세요 →", "myth": "오해", "fact": "연구가 말하는 것",
+           "disclaimer": "일반적인 정보이며 개별 평가를 대신하지 않습니다.",
+           "info": "<span>시드니 CBD</span> · Suite 1102, 99 York St (QVB 근처)<br><span>채스우드</span> · Level 1, 38B Albert Ave<br><span>예약</span> · 프로필 링크 · 02 9419 5866"},
+}
+
+
 def render_html(draft: dict) -> str:
     env = Environment(loader=FileSystemLoader(str(TEMPLATES)), autoescape=select_autoescape(["html"]))
+    if draft.get("style") == "card":
+        lang = draft.get("lang", "en")
+        reel_src = (TEMPLATES / "reel.html").read_text(encoding="utf-8")
+        a, b = reel_src.index("/* ---------- palette"), reel_src.index("/* ---------- build frames")
+        fonts = (ROOT_DIR / "style" / "reel-fonts.css").read_text(encoding="utf-8")
+        if lang == "ko":
+            fonts += "\n" + (ROOT_DIR / "style" / "card-fonts-ko.css").read_text(encoding="utf-8")
+        return env.get_template("card.html").render(
+            lang=lang, fonts_css=fonts, rig_js=reel_src[a:b],
+            frames_json=json.dumps(draft["slides"], ensure_ascii=False),
+            meta_json=json.dumps({"series": draft.get("series", "QUINN'S BODY NOTES"), "t": CARD_STRINGS.get(lang, CARD_STRINGS["en"])}, ensure_ascii=False))
     if draft.get("style") == "reel":
         tpl = env.get_template("reel.html")
         fonts = (ROOT_DIR / "style" / "reel-fonts.css")
