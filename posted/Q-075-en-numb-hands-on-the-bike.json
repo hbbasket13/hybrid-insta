@@ -217,6 +217,12 @@
   "scheduled_date": "2026-12-26",
   "scheduled_time": "09:00",
   "created": "2026-12-26-1",
-  "status": "approved",
-  "review_warnings": []
+  "status": "posted",
+  "review_warnings": [],
+  "posted": {
+    "date": "2026-12-26",
+    "media_id": "17920559760667766",
+    "permalink": "https://www.instagram.com/reel/DhZDi-USZVT/",
+    "story_id": "18489426091113600"
+  }
 }
